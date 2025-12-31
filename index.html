@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Undangan Nobar Discord 🎮🍿</title>
+
+<style>
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:'Poppins','Comic Sans MS',sans-serif;
+  background:linear-gradient(135deg,#FFE8D6,#FFD6E8,#E8F6EF);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+  transition:.4s;
+}
+
+.card{
+  background:rgba(255,255,255,.95);
+  padding:30px;
+  border-radius:28px;
+  width:90%;
+  max-width:420px;
+  text-align:center;
+  box-shadow:0 12px 35px rgba(0,0,0,.12);
+  animation:pop .8s ease;
+  position:relative;
+}
+
+@keyframes pop{
+  from{transform:scale(.8);opacity:0}
+  to{transform:scale(1);opacity:1}
+}
+
+.emoji{
+  font-size:44px;
+  animation:float 3s infinite;
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+
+.name{
+  font-size:22px;
+  font-weight:600;
+  color:#8FE388;
+  animation:nameIn 1.4s forwards;
+}
+
+@keyframes nameIn{
+  from{opacity:0;transform:translateY(-15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+h1{color:#6B5B95}
+
+p{font-size:15px;line-height:1.6;color:#555}
+
+.box{
+  background:#FFF6F0;
+  padding:16px;
+  border-radius:18px;
+  margin:20px 0;
+  font-size:14px;
+}
+
+button{
+  border:none;
+  padding:12px 26px;
+  border-radius:999px;
+  font-size:15px;
+  cursor:pointer;
+  margin:6px;
+  color:white;
+  transition:.25s;
+}
+
+.yes{background:linear-gradient(135deg,#7ED957,#6BCF9B)}
+.later{background:linear-gradient(135deg,#FFB703,#FB8500)}
+.run{background:linear-gradient(135deg,#EF476F,#D62839)}
+
+button:hover{transform:scale(1.07)}
+
+.hidden{
+  display:none;
+  margin-top:14px;
+  font-weight:600;
+  color:#6B5B95;
+}
+
+/* Animasi */
+.bounce{animation:bounce .6s}
+@keyframes bounce{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.15)}
+  100%{transform:scale(1)}
+}
+
+.fade{animation:fade .8s}
+@keyframes fade{
+  from{opacity:0}
+  to{opacity:1}
+}
+
+.spin{animation:spin .6s}
+@keyframes spin{
+  from{transform:rotate(0)}
+  to{transform:rotate(360deg)}
+}
+
+.shake{animation:shake .4s}
+@keyframes shake{
+  0%{transform:translateX(0)}
+  25%{transform:translateX(-4px)}
+  50%{transform:translateX(4px)}
+  75%{transform:translateX(-4px)}
+  100%{transform:translateX(0)}
+}
+
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  top:-10px;
+  border-radius:50%;
+  animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card" id="card">
+  <div class="emoji">🎮🍿</div>
+  <div class="name" id="name">Hallo Jennifer👋</div>
+
+  <h1>Undangan Nobar Discord</h1>
+  <p>
+    Aku mau ngajak kamu nonton bareng 😌<br>
+    Santai, hangat, dan lucu
+  </p>
+
+  <div class="box">
+    📅 Hari: Bebas<br>
+    ⏰ Waktu: Atur aja 😉<br>
+    💻 Tempat: Discord<br>
+    🎬 Film: Kita pilih bareng
+  </div>
+
+  <button class="yes" onclick="gas()">Gas Nobar 😆</button>
+  <button class="later" onclick="later()">Nanti Dulu 🙈</button>
+  <button class="run" id="runBtn" onmouseover="kabur()">Kabur 🏃</button>
+
+  <div id="msg" class="hidden"></div>
+</div>
+
+<script>
+const card=document.getElementById("card");
+const msg=document.getElementById("msg");
+const runBtn=document.getElementById("runBtn");
+
+// Ambil nama dari link
+const params=new URLSearchParams(location.search);
+const name=params.get("name")||"";
+document.getElementById("name").innerText=name?`Hallo ${name} 👋`:"Hallo 👋";
+
+// Cek jawaban tersimpan
+const saved=localStorage.getItem("jawabanNobar");
+if(saved){
+  msg.innerHTML=`💾 Jawaban ${name||"dia"} sebelumnya:<br><b>${saved}</b>`;
+  msg.style.display="block";
+}
+
+// Confetti
+function confetti(){
+  for(let i=0;i<25;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=`hsl(${Math.random()*360},100%,65%)`;
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+function gas(){
+  confetti();
+  card.classList.add("bounce");
+  msg.innerHTML="YEAY 🎉<br>Gas nobar di Discord 💚";
+  msg.style.display="block";
+  localStorage.setItem("jawabanNobar","Gas Nobar 😆");
+  setTimeout(()=>card.classList.remove("bounce"),600);
+}
+
+function later(){
+  card.classList.add("shake","fade");
+  msg.innerHTML="Gapapa 😌<br>Nanti juga gas~";
+  msg.style.display="block";
+  localStorage.setItem("jawabanNobar","Nanti Dulu 🙈");
+  setTimeout(()=>card.classList.remove("shake","fade"),800);
+}
+
+function kabur(){
+  runBtn.classList.add("spin");
+  runBtn.style.position="absolute";
+  runBtn.style.left=Math.random()*60+"%";
+  runBtn.style.top=Math.random()*70+"%";
+  localStorage.setItem("jawabanNobar","Kabur 🏃");
+  setTimeout(()=>runBtn.classList.remove("spin"),600);
+}
+</script>
+
+</body>
+</html>
